@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" x-data="{ dark:false }" :class="dark ? 'dark' : ''">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mrsad – Epidemic & Health Platform</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              accent: "#0284C7",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .parallax {
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(60px);
+        transition: all 0.8s ease;
+      }
+      .fade-up.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .mask-shape {
+        -webkit-mask-image: radial-gradient(
+          circle at center,
+          black 70%,
+          transparent 100%
+        );
+        mask-image: radial-gradient(
+          circle at center,
+          black 70%,
+          transparent 100%
+        );
+      }
+
+      .glow {
+        background: radial-gradient(
+          circle at 50% 50%,
+          rgba(2, 132, 199, 0.25),
+          transparent 70%
+        );
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition duration-500"
+  >
+    <!-- NAVIGATION -->
+    <nav
+      class="fixed w-full z-50 backdrop-blur bg-white/70 dark:bg-slate-900/60 border-b border-white/20"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <h1 class="font-semibold text-xl tracking-wide">Mrsad</h1>
+        <button
+          @click="dark=!dark"
+          class="px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm hover:scale-105 transition"
+        >
+          Toggle Mode
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="min-h-screen flex items-center relative overflow-hidden">
+      <div class="absolute inset-0 glow"></div>
+      <div
+        class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-16 items-center relative z-10"
+      >
+        <div class="fade-up">
+          <h2 class="text-5xl font-bold leading-tight mb-6">
+            Mrsad – Field Health Assistant
+          </h2>
+          <p class="text-lg text-slate-600 dark:text-slate-400 mb-8">
+            Evaluate your health, track outbreaks, locate medical centers, and
+            access training for field teams—all in one platform.
+          </p>
+          <button
+            class="px-6 py-3 bg-accent text-white rounded-xl hover:scale-105 transition"
+          >
+            Get Started
+          </button>
+        </div>
+        <div class="relative fade-up">
+          <img
+            src="images/01.jpeg"
+            class="rounded-3xl w-64 shadow-2xl mask-shape hover:scale-105 transition duration-700"
+            alt="Medical App"
+          />
+        </div>
+        <div class="relative fade-up">
+          <img
+            src="images/06.jpeg"
+            class="rounded-3xl w-64 shadow-2xl mask-shape hover:scale-105 transition duration-700"
+            alt="Medical App"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 1 -->
+    <section class="py-32">
+      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-20 items-top">
+        <div class="fade-up">
+          <h3 class="text-3xl font-semibold mb-6">Health Status Evaluation</h3>
+          <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            Users can select a disease and answer guided questions. Mrsad
+            provides an instant risk assessment and recommendations to nearby
+            medical centers.
+          </p>
+        </div>
+        <div class="relative fade-up">
+          <img
+            src="images/02.jpeg"
+            class="rounded-3xl shadow-xl mask-shape hover:rotate-1 hover:scale-105 transition duration-700"
+            alt=""
+          />
+        </div>
+        <div class="relative fade-up">
+          <img
+            src="images/01.jpeg"
+            class="rounded-3xl shadow-xl mask-shape hover:rotate-1 hover:scale-105 transition duration-700"
+            alt=""
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- PARALLAX SECTION -->
+    <section
+      class="parallax py-40 text-center text-white"
+      style="
+        background-image: url(&quot;https://images.unsplash.com/photo-1584036561584-b03c19da874c&quot;);
+      "
+    >
+      <div class="bg-black/60 py-24">
+        <h3 class="text-4xl font-bold mb-6 fade-up">Medical Centers Map</h3>
+        <p class="text-lg text-gray-200 max-w-3xl mx-auto fade-up">
+          Locate hospitals, clinics, and emergency units in your city. Click
+          markers for details and directions.
+        </p>
+      </div>
+    </section>
+
+    <!-- FEATURE 2 -->
+    <section class="py-32">
+      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-20 items-top">
+        <div class="relative fade-up order-2 md:order-1">
+          <img
+            src="images/03.jpeg"
+            class="rounded-3xl shadow-xl mask-shape hover:-rotate-1 hover:scale-105 transition duration-700"
+            alt=""
+          />
+        </div>
+        <div class="relative fade-up order-2 md:order-1">
+          <img
+            src="images/07.jpeg"
+            class="rounded-3xl shadow-xl mask-shape hover:-rotate-1 hover:scale-105 transition duration-700"
+            alt=""
+          />
+        </div>
+        <div class="fade-up order-1 md:order-2">
+          <h3 class="text-3xl font-semibold mb-6">Training Courses</h3>
+          <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            Access educational content and professional courses for field teams
+            and health workers. Each course includes duration, description, and
+            rating.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 3 -->
+    <section class="py-32">
+      <div
+        class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-20 items-center"
+      >
+        <div class="fade-up">
+          <h3 class="text-3xl font-semibold mb-6">Outbreak Risk Areas</h3>
+          <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            Visualize outbreak zones on an interactive map, highlighting
+            high-risk regions to minimize exposure and plan safe routes.
+          </p>
+        </div>
+        <div class="relative fade-up">
+          <img
+            src="images/04.jpeg"
+            class="rounded-3xl shadow-xl mask-shape hover:scale-110 transition duration-700"
+            alt=""
+          />
+        </div>
+        <div class="relative fade-up">
+          <img
+            src="images/05.jpeg"
+            class="rounded-3xl shadow-xl mask-shape hover:scale-110 transition duration-700"
+            alt=""
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      class="py-16 border-t border-slate-200 dark:border-slate-800 text-center"
+    >
+      <div class="space-x-8 text-slate-500 mb-6">
+        <a href="#" class="hover:text-accent transition">Facebook</a>
+        <a href="#" class="hover:text-accent transition">Twitter</a>
+        <a href="#" class="hover:text-accent transition">LinkedIn</a>
+        <a href="#" class="hover:text-accent transition">GitHub</a>
+      </div>
+      <p class="text-sm text-slate-400">
+        © 2026 Mrsad Platform. All rights reserved.
+      </p>
+    </footer>
+
+    <!-- SCROLL ANIMATION SCRIPT -->
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+      document
+        .querySelectorAll(".fade-up")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
